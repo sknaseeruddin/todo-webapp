@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | To-Do Web App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div>
+        <p class="small-tag">Level 2 Task 3</p>
+        <h1>TaskFlow To-Do Web App</h1>
+        <p class="subtitle">Plan your day, manage tasks, and stay productive.</p>
+      </div>
+
+      <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+    </header>
+
+    <section class="task-input-section">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Enter a new task..." />
+        <input type="datetime-local" id="taskDateTime" />
+        <button id="addTaskBtn">Add Task</button>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="summary-cards">
+      <div class="summary-card">
+        <h3 id="totalTasks">0</h3>
+        <p>Total Tasks</p>
+      </div>
+      <div class="summary-card">
+        <h3 id="pendingTasks">0</h3>
+        <p>Pending</p>
+      </div>
+      <div class="summary-card">
+        <h3 id="completedTasks">0</h3>
+        <p>Completed</p>
+      </div>
+    </section>
+
+    <section class="search-filter-bar">
+      <input type="text" id="searchInput" placeholder="Search tasks..." />
+      <select id="filterSelect">
+        <option value="all">All Tasks</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+      </select>
+      <button id="clearAllBtn" class="danger-btn">Clear All</button>
+    </section>
+
+    <section class="tasks-wrapper">
+      <div class="task-column">
+        <h2>Pending Tasks</h2>
+        <div id="pendingList" class="task-list"></div>
+      </div>
+
+      <div class="task-column">
+        <h2>Completed Tasks</h2>
+        <div id="completedList" class="task-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div class="modal hidden" id="editModal">
+    <div class="modal-content">
+      <h2>Edit Task</h2>
+      <input type="text" id="editTaskInput" placeholder="Edit task..." />
+      <input type="datetime-local" id="editTaskDateTime" />
+      <div class="modal-buttons">
+        <button id="saveEditBtn">Save</button>
+        <button id="cancelEditBtn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
